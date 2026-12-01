@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\Rules\UniqueCaseInsensitive;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class PostRequest extends FormRequest
 {
@@ -35,7 +34,7 @@ class PostRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('posts', 'title')->ignore($post?->id),
+                new UniqueCaseInsensitive('posts', 'title', ignoreId: $post?->id),
             ],
             'description'  => ['required', 'string'],
             'image'        => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:2048'],

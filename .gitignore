@@ -1,8 +1,8 @@
 *.log
 .DS_Store
 .env
-.env.backup
-.env.production
+.env.*
+!/.env.example
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -22,3 +22,25 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local credentials and signing keys
+.aws/
+.ssh/
+.npmrc
+.netrc
+_netrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local databases and exports
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.sql
+*.sql.gz
+*.dump
